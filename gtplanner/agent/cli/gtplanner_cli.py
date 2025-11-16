@@ -23,6 +23,7 @@ from rich.panel import Panel
 from rich.prompt import Confirm, Prompt
 from rich.markdown import Markdown
 from rich.table import Table
+from rich import box
 from rich.text import Text
 from rich.align import Align
 
@@ -39,7 +40,11 @@ from gtplanner.agent.cli.cli_text_manager import CLITextManager
 
 # 导入索引管理器
 from gtplanner.agent.utils.startup_init import initialize_application
-from gtplanner.agent.presets import get_preset_prompt
+from gtplanner.agent.presets import (
+    available_presets,
+    get_preset_catalog,
+    get_preset_prompt,
+)
 
 
 class ModernGTPlannerCLI:
@@ -737,6 +742,27 @@ I want to build an online education platform
         await self.process_user_input(requirement)
 
 
+def display_available_presets(language: str):
+    """Print available preset descriptions and exit."""
+    console = Console()
+    text_manager = CLITextManager(language)
+
+    table = Table(
+        title=text_manager.get_text("preset_list_title"),
+        box=box.SIMPLE_HEAVY,
+        header_style="bold blue",
+        show_lines=False,
+    )
+    table.add_column(text_manager.get_text("preset_table_header_name"), style="cyan", no_wrap=True)
+    table.add_column(text_manager.get_text("preset_table_header_description"), style="white")
+
+    for preset in get_preset_catalog():
+        table.add_row(preset["name"], preset.get("description") or "")
+
+    console.print(table)
+    console.print(text_manager.get_text("preset_list_footer"))
+
+
 async def main():
     """主函数"""
     parser = argparse.ArgumentParser(description="GTPlanner CLI")
@@ -750,12 +776,20 @@ async def main():
                        choices=["zh", "en", "ja", "es", "fr"],
                        default="zh",
                        help="界面语言 (zh=中文, en=英文, ja=日文, es=西班牙文, fr=法文)，默认为中文")
+    preset_choices = list(available_presets().keys())
     parser.add_argument("--preset",
-                       choices=["default", "rag-doc-qa"],
+                       choices=preset_choices,
                        default="default",
                        help="预设规划模式，rag-doc-qa 将输出面向文档问答/标准研判的RAG规划模板")
+    parser.add_argument("--list-presets",
+                       action="store_true",
+                       help="列出所有可用的预设并退出")
 
     args = parser.parse_args()
+
+    if args.list_presets:
+        display_available_presets(args.language)
+        return
 
     # 创建CLI实例
     cli = ModernGTPlannerCLI(

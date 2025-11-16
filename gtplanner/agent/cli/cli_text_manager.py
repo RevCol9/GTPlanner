@@ -64,6 +64,12 @@ class CLITextManager:
         "streaming_command": "开启/关闭流式响应",
         "timestamps_command": "开启/关闭时间戳显示",
         "metadata_command": "开启/关闭元数据显示",
+
+        # 预设列表
+        "preset_list_title": "可用预设",
+        "preset_table_header_name": "预设",
+        "preset_table_header_description": "描述",
+        "preset_list_footer": "使用 --preset <名称> 以指定预设运行 GTPlanner",
     }
     
     # 英文文本
@@ -121,6 +127,12 @@ class CLITextManager:
         "streaming_command": "Enable/disable streaming response",
         "timestamps_command": "Enable/disable timestamp display",
         "metadata_command": "Enable/disable metadata display",
+
+        # Preset list
+        "preset_list_title": "Available Presets",
+        "preset_table_header_name": "Preset",
+        "preset_table_header_description": "Description",
+        "preset_list_footer": "Use --preset <name> when launching GTPlanner to apply a preset",
     }
     
     # 日文文本
@@ -178,6 +190,12 @@ class CLITextManager:
         "streaming_command": "ストリーミングレスポンスを有効/無効",
         "timestamps_command": "タイムスタンプ表示を有効/無効",
         "metadata_command": "メタデータ表示を有効/無効",
+
+        # プリセット一覧
+        "preset_list_title": "利用可能なプリセット",
+        "preset_table_header_name": "プリセット",
+        "preset_table_header_description": "説明",
+        "preset_list_footer": "GTPlanner 起動時に --preset <名前> を指定してプリセットを適用できます",
     }
     
     def __init__(self, language: str = "zh"):
@@ -273,6 +291,12 @@ class CLITextManager:
             "streaming_command": "Habilitar/deshabilitar respuesta streaming",
             "timestamps_command": "Habilitar/deshabilitar visualización de timestamps",
             "metadata_command": "Habilitar/deshabilitar visualización de metadatos",
+
+            # Lista de presets
+            "preset_list_title": "Presets disponibles",
+            "preset_table_header_name": "Preset",
+            "preset_table_header_description": "Descripción",
+            "preset_list_footer": "Use --preset <nombre> al iniciar GTPlanner para aplicar un preset",
         }
 
     def _get_texts_fr(self) -> Dict[str, str]:
@@ -331,6 +355,12 @@ class CLITextManager:
             "streaming_command": "Activer/désactiver la réponse streaming",
             "timestamps_command": "Activer/désactiver l'affichage des timestamps",
             "metadata_command": "Activer/désactiver l'affichage des métadonnées",
+
+            # Liste des presets
+            "preset_list_title": "Presets disponibles",
+            "preset_table_header_name": "Preset",
+            "preset_table_header_description": "Description",
+            "preset_list_footer": "Utilisez --preset <nom> lors du lancement de GTPlanner pour appliquer un preset",
         }
 
     def set_language(self, language: str):

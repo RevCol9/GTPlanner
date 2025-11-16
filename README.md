@@ -158,6 +158,14 @@ Create a video analysis assistant that can automatically extract video subtitles
 python gtplanner.py "Design a document analysis assistant that supports PDF, Word document parsing and intelligent Q&A"
 ```
 
+#### Discover Available Presets
+
+```bash
+python gtplanner.py --list-presets
+```
+
+Use the preset name together with `--preset <name>` to boot GTPlanner in a pre-configured planning mode.
+
 Use the built-in RAG preset to scaffold a document-QA/standard-review agent:
 
 ```bash

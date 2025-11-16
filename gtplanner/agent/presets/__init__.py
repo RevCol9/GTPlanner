@@ -1,7 +1,10 @@
 # coding:utf-8
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 from .rag_doc_qa import RAG_DOC_QA_PROMPT
+
+
+DEFAULT_PRESET_DESCRIPTION = "General-purpose planner with no preset-specific constraints"
 
 
 _PRESET_REGISTRY: Dict[str, Dict[str, str]] = {
@@ -13,9 +16,38 @@ _PRESET_REGISTRY: Dict[str, Dict[str, str]] = {
 }
 
 
-def available_presets() -> Dict[str, str]:
+def available_presets(include_default: bool = True) -> Dict[str, str]:
     """Return available preset names mapped to short descriptions."""
-    return {name: meta["description"] for name, meta in _PRESET_REGISTRY.items()}
+    presets: Dict[str, str] = {}
+
+    if include_default:
+        presets["default"] = DEFAULT_PRESET_DESCRIPTION
+
+    for name, meta in _PRESET_REGISTRY.items():
+        presets[name] = meta["description"]
+
+    return presets
+
+
+def get_preset_catalog(include_default: bool = True) -> List[Dict[str, Optional[str]]]:
+    """Return preset metadata entries suitable for CLI display."""
+    catalog: List[Dict[str, Optional[str]]] = []
+
+    if include_default:
+        catalog.append({
+            "name": "default",
+            "description": DEFAULT_PRESET_DESCRIPTION,
+            "prompt": None,
+        })
+
+    for meta in _PRESET_REGISTRY.values():
+        catalog.append({
+            "name": meta["name"],
+            "description": meta["description"],
+            "prompt": meta["prompt"],
+        })
+
+    return catalog
 
 
 def get_preset_prompt(preset: Optional[str], language: Optional[str] = None) -> Optional[str]:
